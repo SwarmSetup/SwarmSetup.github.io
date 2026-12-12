@@ -77,6 +77,21 @@
   .agent b::before { content: ""; width: 7px; height: 7px; background: var(--red); }
   .agent span { color: var(--muted); font-size: 13.5px; }
 
+  /* Swarm vs chat */
+  .vs { display: grid; grid-template-columns: .8fr 1fr 1.15fr; border: 1px solid var(--line); }
+  .vs > div { padding: 16px 20px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  .vs > div:nth-child(-n+3) { border-top: 0; }
+  .vs > div:nth-child(3n) { background: var(--red-dim); color: var(--text); }
+  .vs b { color: var(--text); font-weight: 600; }
+  .vs .vs-head { font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 18px; padding-bottom: 14px; }
+  .vs .vs-head.red { color: var(--red); }
+  .vs .vs-row { color: var(--text); font-weight: 600; }
+  @media (max-width: 700px) {
+    .vs { grid-template-columns: 1fr 1fr; }
+    .vs .vs-head:first-child { display: none; }
+    .vs .vs-row { grid-column: 1 / -1; background: var(--panel); padding-bottom: 10px; }
+  }
+
   /* Feature rows */
   .feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; }
   .feature + .feature { margin-top: 96px; }
@@ -144,6 +159,7 @@
     </a>
     <nav>
       <a href="#how">How it works</a>
+      <a href="#why">Why Swarm</a>
       <a href="#studios">Studios</a>
       <a href="#plans">Plans</a>
       <a class="btn red small dl" href="https://github.com/SwarmSetup/Swarm/releases/latest/download/Swarm-Setup.exe">Download</a>
@@ -187,6 +203,23 @@
         <div class="agent"><b>Art</b><span>Pixel art for the player, enemies and items</span></div>
         <div class="agent"><b>Logic</b><span>Movement, enemies, scoring and rules</span></div>
         <div class="agent"><b>Menus</b><span>Start screen, game over and the score</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <p class="label">Why Swarm</p>
+      <h2>Why not just ask Claude?</h2>
+      <p class="intro">You can ask Claude in a chat to write a game. Swarm uses the same Claude models, and runs them like a studio instead of a conversation.</p>
+      <div class="vs">
+        <div class="vs-head"></div><div class="vs-head">Chatting with Claude</div><div class="vs-head red">Swarm</div>
+        <div class="vs-row">Who does the work</div><div>One reply writes the whole game at once</div><div><b>Five agents and a manager</b>, each focused on one part, working at the same time</div>
+        <div class="vs-row">Testing</div><div>You copy the code, run it and report what broke</div><div><b>Assembly tests it</b> and sends broken parts back to be fixed</div>
+        <div class="vs-row">Playing it</div><div>Save the code to a file and open it yourself</div><div><b>Click Play.</b> Or download one file that runs anywhere</div>
+        <div class="vs-row">Changing one thing</div><div>Ask again, and the whole game may be rewritten</div><div><b>Open that part's studio</b>, test the change, undo anytime</div>
+        <div class="vs-row">Seeing progress</div><div>Wait for a wall of text</div><div><b>Watch the tree grow</b> as every agent finishes a step</div>
+        <div class="vs-row">Cost</div><div>Pay for a subscription or by the word, with no cap per game</div><div><b>Hard limits</b>: a game can't go over $2, a day over $5</div>
       </div>
     </div>
   </section>
