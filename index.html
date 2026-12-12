@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm: five AI agents build your game</title>
+<meta name="description" content="Type what game you want. A manager AI splits the job between five agents, they build every part at once, test it and hand you a game you can play.">
+<meta property="og:title" content="Swarm: five AI agents build your game">
+<meta property="og:description" content="Type a game idea. Five AI agents build it together while you watch.">
+<meta property="og:image" content="https://swarmsetup.github.io/img/done.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000; --panel: #0A0A0A; --line: #1C1C1C; --line2: #2A2A2A;
+    --text: #EDEDED; --muted: #8A8A8A; --red: #FF2D3F; --red-dim: rgba(255,45,63,.12);
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(1120px, 100% - 48px); margin: 0 auto; }
+  .label { font: 500 11.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+
+  /* Top bar */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 1px; font-weight: 700; font-size: 20px; letter-spacing: -.02em; text-decoration: none; }
+  .brand svg { width: 26px; height: 26px; }
+  nav { display: flex; gap: 26px; align-items: center; font-size: 14px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; font: 600 15px Inter, sans-serif; text-decoration: none; border: 1px solid var(--line2); color: var(--text); background: transparent; transition: background .15s, border-color .15s; }
+  .btn:hover { border-color: #555; }
+  .btn.red { background: var(--red); border-color: var(--red); color: #000; }
+  .btn.red:hover { background: #ff4a5a; }
+  .btn.small { padding: 8px 14px; font-size: 13.5px; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* Hero */
+  .hero { position: relative; padding: 96px 0 70px; text-align: center; overflow: hidden; }
+  #dust { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .75; pointer-events: none; }
+  .hero .wrap { position: relative; }
+  .hero h1 { font-size: clamp(42px, 7.4vw, 84px); line-height: 1.02; letter-spacing: -.045em; margin: 0 auto 22px; font-weight: 800; max-width: 900px; }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 620px; margin: 0 auto 36px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .fine { margin-top: 16px; font: 12.5px var(--mono); color: var(--muted); }
+
+  .shot { margin: 64px auto 0; border: 1px solid var(--line2); box-shadow: 0 0 0 1px #000, 0 40px 120px rgba(255,45,63,.10); position: relative; }
+  .shot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--red); }
+
+  section { padding: 96px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(30px, 4.2vw, 46px); letter-spacing: -.035em; line-height: 1.08; margin: 0 0 16px; font-weight: 700; }
+  .intro { max-width: 640px; color: var(--muted); font-size: 17px; margin: 0 0 48px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
+  .step { padding: 28px 24px 30px; border-right: 1px solid var(--line); }
+  .step:last-child { border-right: 0; }
+  .step .n { font: 500 12px var(--mono); color: var(--red); margin-bottom: 26px; display: block; }
+  .step h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.01em; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  /* Team */
+  .team { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 1px; }
+  .agent { background: var(--bg); padding: 22px 20px; }
+  .agent b { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 6px; }
+  .agent b::before { content: ""; width: 7px; height: 7px; background: var(--red); }
+  .agent span { color: var(--muted); font-size: 13.5px; }
+
+  /* Feature rows */
+  .feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; }
+  .feature + .feature { margin-top: 96px; }
+  .feature.flip .copy { order: 2; }
+  .feature ul { list-style: none; padding: 0; margin: 22px 0 0; }
+  .feature li { padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  .feature li b { color: var(--text); font-weight: 600; }
+  .frame { border: 1px solid var(--line2); }
+
+  /* Plans */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+  .plan { padding: 30px 28px 32px; border-right: 1px solid var(--line); position: relative; }
+  .plan:last-child { border-right: 0; }
+  .plan.hot { background: linear-gradient(180deg, var(--red-dim), transparent 60%); }
+  .plan.hot::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--red); }
+  .plan h3 { margin: 0; font-size: 15px; font-family: var(--mono); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+  .plan.hot h3 { color: var(--red); }
+  .price { font-size: 44px; font-weight: 800; letter-spacing: -.04em; margin: 14px 0 2px; }
+  .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .soon { display: inline-block; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line2); padding: 3px 8px; margin-bottom: 18px; }
+  .plan ul { list-style: none; padding: 0; margin: 18px 0 0; }
+  .plan li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  .plan li b { color: var(--text); font-weight: 600; }
+
+  /* Download block */
+  .get { text-align: center; }
+  .get h2 { margin-bottom: 14px; }
+  .get .intro { margin: 0 auto 34px; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 56px; text-align: left; }
+  .how div { background: var(--bg); padding: 24px; font-size: 14.5px; color: var(--muted); }
+  .how b { display: block; color: var(--text); margin-bottom: 6px; font-size: 15px; }
+  kbd { font: 12.5px var(--mono); border: 1px solid var(--line2); padding: 1px 6px; color: var(--text); }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: 13.5px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 900px) {
+    nav a:not(.btn) { display: none; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step:nth-child(2) { border-right: 0; }
+    .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .team { grid-template-columns: 1fr 1fr; }
+    .feature, .feature.flip { grid-template-columns: 1fr; gap: 32px; }
+    .feature.flip .copy { order: 0; }
+    .plans, .how { grid-template-columns: 1fr; }
+    .plan { border-right: 0; border-bottom: 1px solid var(--line); }
+    .plan:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+    .step:last-child { border-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Swarm">
+      <svg viewBox="30 22 80 80" aria-hidden="true"><path d="M88 34H52a15 15 0 0 0 0 30H76a15 15 0 0 1 0 30H40" fill="none" stroke="#EDEDED" stroke-width="15"/><path d="M86 34H52a15 15 0 0 0 0 30H76a15 15 0 0 1 0 30H42" fill="none" stroke="#000" stroke-width="2.2"/><rect x="89" y="26.5" width="15" height="15" fill="#FF2D3F"/><rect x="33" y="86.5" width="6" height="15" fill="#FF2D3F"/></svg>
+      <span>warm</span>
+    </a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#studios">Studios</a>
+      <a href="#plans">Plans</a>
+      <a class="btn red small dl" href="https://github.com/SwarmSetup/Swarm/releases/latest/download/Swarm-Setup.exe">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="label">Five AI agents · one game</p>
+      <h1>Type a game.<br>Watch the <em>swarm</em> build&nbsp;it.</h1>
+      <p class="lead">A manager AI splits your idea between five agents. They build the map, sound, art, logic and menus at the same time, test it together and hand you a game you can play.</p>
+      <div class="cta">
+        <a class="btn red dl" href="https://github.com/SwarmSetup/Swarm/releases/latest/download/Swarm-Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn" href="#how">See how it works</a>
+      </div>
+      <p class="fine"><span id="ver">Free</span> · Windows 10 and 11 · updates itself</p>
+      <img class="shot" src="img/build.png" width="1424" height="861" alt="Swarm building a space shooter: a 3D cloud of points shows each agent's work branching out from the manager">
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="label">How it works</p>
+      <h2>One idea in. One game out.</h2>
+      <p class="intro">You write one sentence. Swarm runs a small game studio for you, and you watch every step of it happen as a living 3D tree.</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>You ask</h3><p>"Make me a ninja platformer." That's the whole job description.</p></div>
+        <div class="step"><span class="n">02</span><h3>The manager plans</h3><p>It writes a rulebook for the game and gives each agent its part.</p></div>
+        <div class="step"><span class="n">03</span><h3>The team builds</h3><p>Five agents work at the same time, each on its own piece.</p></div>
+        <div class="step"><span class="n">04</span><h3>Assembly tests</h3><p>The parts are joined and tested, and the manager polishes the result.</p></div>
+      </div>
+      <div class="team">
+        <div class="agent"><b>Map</b><span>Levels, walls and where everything starts</span></div>
+        <div class="agent"><b>Sound</b><span>Effects and music, made from code</span></div>
+        <div class="agent"><b>Art</b><span>Pixel art for the player, enemies and items</span></div>
+        <div class="agent"><b>Logic</b><span>Movement, enemies, scoring and rules</span></div>
+        <div class="agent"><b>Menus</b><span>Start screen, game over and the score</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="studios">
+    <div class="wrap">
+      <div class="feature">
+        <div class="copy">
+          <p class="label">Watch it grow</p>
+          <h2>See who did what.</h2>
+          <p class="muted">Every agent is a cluster of dust in a 3D tree. As they work it branches out, step by step, so you can see exactly where your game came from.</p>
+          <ul>
+            <li><b>Eight shapes:</b> tree, ring, sphere, helix, galaxy and more</li>
+            <li><b>Live counts</b> of the words each agent wrote</li>
+            <li><b>Click a cluster</b> and it turns into that agent's studio</li>
+          </ul>
+        </div>
+        <img class="frame" src="img/done.png" width="1424" height="861" alt="A finished ninja platformer shown as a galaxy of agent clusters" loading="lazy">
+      </div>
+      <div class="feature flip">
+        <div class="copy">
+          <p class="label">Studios</p>
+          <h2>Change any part.</h2>
+          <p class="muted">Every part has its own studio. Look at the art, the map or the sounds, read the code, and ask that agent for a change in plain words.</p>
+          <ul>
+            <li><b>"Make the player a cat"</b> and the Art agent redraws it</li>
+            <li><b>Test before you apply</b>, and undo anything</li>
+            <li><b>Download</b> your game as one file that runs anywhere</li>
+          </ul>
+        </div>
+        <img class="frame" src="img/studio.png" width="1424" height="861" alt="The Art studio showing six pixel-art models for a space shooter" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <p class="label">Plans</p>
+      <h2>Start free.</h2>
+      <p class="intro">Swarm is free to download. Pro and Ultra are coming soon, and you can try them in practice mode today.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <span class="soon">Available now</span>
+          <ul>
+            <li><b>3 games</b> a month</li>
+            <li>Short waiting line before each job</li>
+            <li>Opus 5.5, Sonnet 5.5 and Haiku 5.5</li>
+          </ul>
+        </div>
+        <div class="plan hot">
+          <h3>Pro</h3>
+          <div class="price">$5<small> / month</small></div>
+          <span class="soon">Coming soon</span>
+          <ul>
+            <li><b>25 games</b> a month, no waiting</li>
+            <li>3 games building at once</li>
+            <li>Remixes and a saved library</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>Ultra</h3>
+          <div class="price">$15<small> / month</small></div>
+          <span class="soon">Coming soon</span>
+          <ul>
+            <li><b>100 games</b> a month, no waiting</li>
+            <li>5 games building at once</li>
+            <li>Fable 5.2, Extreme and Max effort</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="get">
+    <div class="wrap">
+      <p class="label">Download</p>
+      <h2>Get Swarm.</h2>
+      <p class="intro">Install it once. After that, Swarm checks for a new version every time you open it and updates itself.</p>
+      <a class="btn red dl" href="https://github.com/SwarmSetup/Swarm/releases/latest/download/Swarm-Setup.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+        Download Swarm-Setup.exe
+      </a>
+      <div class="how">
+        <div><b>1. Open the file</b>If Windows shows a blue box, click <kbd>More info</kbd> then <kbd>Run anyway</kbd>. Swarm is new, so Windows doesn't know it yet.</div>
+        <div><b>2. Click Yes</b>Windows asks if Swarm can make changes. It installs for everyone on the PC.</div>
+        <div><b>3. Connect Claude</b>Swarm's agents run on Claude. Add your own API key, or skip it and try practice mode first.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Swarm · made with five agents and one manager</span>
+    <span><a href="https://github.com/SwarmSetup/Swarm/releases">All versions</a></span>
+  </div>
+</footer>
+
+<script>
+  // Show the newest version number next to the download button.
+  fetch("https://api.github.com/repos/SwarmSetup/Swarm/releases/latest")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((r) => { if (r && r.tag_name) document.getElementById("ver").textContent = "Version " + r.tag_name.replace(/^v/, "") + " · Free"; })
+    .catch(() => {});
+
+  // Drifting dust behind the title, like the clusters in the app.
+  (() => {
+    const c = document.getElementById("dust");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ctx = c.getContext("2d");
+    let w, h, dots;
+    const size = () => {
+      const r = devicePixelRatio || 1;
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * r; c.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      dots = Array.from({ length: Math.round(w * h / 2600) }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - .5) * .18, vy: -Math.random() * .22 - .03,
+        s: Math.random() < .06 ? 2 : 1, red: Math.random() < .05, a: Math.random() * .5 + .15,
+      }));
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        if (!still) { d.x += d.vx; d.y += d.vy; if (d.y < -4) { d.y = h + 4; d.x = Math.random() * w; } if (d.x < -4) d.x = w + 4; if (d.x > w + 4) d.x = -4; }
+        const fade = Math.min(1, d.y / (h * .35)) * Math.min(1, (h - d.y) / (h * .2) + .2);
+        ctx.globalAlpha = d.a * Math.max(0, fade);
+        ctx.fillStyle = d.red ? "#FF2D3F" : "#EDEDED";
+        ctx.fillRect(d.x, d.y, d.s, d.s);
+      }
+      if (!still) requestAnimationFrame(draw);
+    };
+    size(); draw();
+    addEventListener("resize", () => { size(); if (still) draw(); });
+  })();
+</script>
+</body>
+</html>
