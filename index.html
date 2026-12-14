@@ -3,96 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swarm: five AI agents build your game</title>
-<meta name="description" content="Type what game you want. A manager AI splits the job between five agents, they build every part at once, test it and hand you a game you can play.">
-<meta property="og:title" content="Swarm: five AI agents build your game">
-<meta property="og:description" content="Type a game idea. Five AI agents build it together while you watch.">
-<meta property="og:image" content="https://swarmsetup.github.io/img/done.png">
+<title data-i="meta.title">Auriqo: an AI team that builds your games, websites and apps</title>
+<meta name="description" data-i-content="meta.desc" content="Describe what you want in your own words. A team of AI agents plans, codes and checks it, and you get a finished project. For Windows.">
+<meta property="og:title" content="Auriqo: an AI team that builds your games, websites and apps">
+<meta property="og:description" content="Describe your idea. A team of AI agents builds it while you watch.">
+<meta property="og:image" content="https://swarmsetup.github.io/img/home.webp">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/logo-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #000; --panel: #0A0A0A; --line: #1C1C1C; --line2: #2A2A2A;
-    --text: #EDEDED; --muted: #8A8A8A; --red: #FF2D3F; --red-dim: rgba(255,45,63,.12);
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --text: #EDEDED; --muted: #8A8A8A; --gold: #E9A65E; --gold-dim: rgba(233,166,94,.12);
+    --sans: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   img { display: block; max-width: 100%; height: auto; }
   .wrap { width: min(1120px, 100% - 48px); margin: 0 auto; }
-  .label { font: 500 11.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
+  .label { font: 500 11.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
   .muted { color: var(--muted); }
 
-  /* Top bar */
-  header { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 1px; font-weight: 700; font-size: 20px; letter-spacing: -.02em; text-decoration: none; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.84); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 20px; letter-spacing: -.02em; text-decoration: none; }
   .brand svg { width: 26px; height: 26px; }
-  nav { display: flex; gap: 26px; align-items: center; font-size: 14px; }
-  nav a { text-decoration: none; color: var(--muted); }
+  nav { display: flex; gap: 20px; align-items: center; font-size: 14px; }
+  nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
   nav a:hover { color: var(--text); }
+  .lang { position: relative; display: flex; align-items: center; }
+  .lang svg { position: absolute; left: 10px; width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
+  .lang select { appearance: none; background: transparent; color: var(--text); border: 1px solid var(--line2); font: 500 13px var(--sans); padding: 7px 28px 7px 31px; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .lang select:hover { border-color: #555; }
+  .lang select option { background: #111; color: var(--text); }
 
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; font: 600 15px Inter, sans-serif; text-decoration: none; border: 1px solid var(--line2); color: var(--text); background: transparent; transition: background .15s, border-color .15s; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; font: 600 15px var(--sans); text-decoration: none; border: 1px solid var(--line2); color: var(--text); background: transparent; transition: background .15s, border-color .15s; }
   .btn:hover { border-color: #555; }
-  .btn.red { background: var(--red); border-color: var(--red); color: #000; }
-  .btn.red:hover { background: #ff4a5a; }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: #000; }
+  .btn.gold:hover { background: #F2B33D; border-color: #F2B33D; }
   .btn.small { padding: 8px 14px; font-size: 13.5px; }
-  .btn svg { width: 18px; height: 18px; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
 
-  /* Hero */
   .hero { position: relative; padding: 96px 0 70px; text-align: center; overflow: hidden; }
   #dust { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .75; pointer-events: none; }
   .hero .wrap { position: relative; }
-  .hero h1 { font-size: clamp(42px, 7.4vw, 84px); line-height: 1.02; letter-spacing: -.045em; margin: 0 auto 22px; font-weight: 800; max-width: 900px; }
-  .hero h1 em { font-style: normal; color: var(--red); }
-  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 620px; margin: 0 auto 36px; }
+  .hero h1 { font-size: clamp(40px, 7vw, 80px); line-height: 1.04; letter-spacing: -.045em; margin: 0 auto 22px; font-weight: 800; max-width: 960px; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 660px; margin: 0 auto 36px; }
   .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .fine { margin-top: 16px; font: 12.5px var(--mono); color: var(--muted); }
-
-  .shot { margin: 64px auto 0; border: 1px solid var(--line2); box-shadow: 0 0 0 1px #000, 0 40px 120px rgba(255,45,63,.10); position: relative; }
-  .shot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--red); }
+  .shot { margin: 64px auto 0; border: 1px solid var(--line2); box-shadow: 0 0 0 1px #000, 0 40px 120px rgba(233,166,94,.12); }
 
   section { padding: 96px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(30px, 4.2vw, 46px); letter-spacing: -.035em; line-height: 1.08; margin: 0 0 16px; font-weight: 700; }
-  .intro { max-width: 640px; color: var(--muted); font-size: 17px; margin: 0 0 48px; }
+  h2 { font-size: clamp(30px, 4.2vw, 46px); letter-spacing: -.035em; line-height: 1.1; margin: 0 0 16px; font-weight: 700; }
+  h3 { letter-spacing: -.01em; }
+  .intro { max-width: 680px; color: var(--muted); font-size: 17px; margin: 0 0 48px; }
+  .prose { max-width: 720px; color: var(--muted); font-size: 17px; }
+  .prose p { margin: 0 0 18px; }
+  .prose b { color: var(--text); font-weight: 600; }
+  .big-quote { font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -.02em; color: var(--text); margin: 40px 0 0; }
+  .big-quote em { font-style: normal; color: var(--gold); }
+  .caption { margin: 14px 0 0; font: 12.5px var(--mono); color: var(--muted); text-align: center; }
 
-  /* Steps */
+  .grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .kinds { grid-template-columns: repeat(5, 1fr); }
+  .team { grid-template-columns: repeat(4, 1fr); margin-top: 1px; }
+  .cell { background: var(--bg); padding: 22px 20px; }
+  .cell b { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 6px; }
+  .cell b::before { content: ""; width: 7px; height: 7px; background: var(--gold); flex: none; }
+  .cell span { color: var(--muted); font-size: 13.5px; }
+
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
   .step { padding: 28px 24px 30px; border-right: 1px solid var(--line); }
   .step:last-child { border-right: 0; }
-  .step .n { font: 500 12px var(--mono); color: var(--red); margin-bottom: 26px; display: block; }
-  .step h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.01em; }
+  .n { font: 500 12px var(--mono); color: var(--gold); margin-bottom: 22px; display: block; }
+  .step h3 { margin: 0 0 8px; font-size: 18px; }
   .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .wide-shot { margin-top: 48px; }
 
-  /* Team */
-  .team { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 1px; }
-  .agent { background: var(--bg); padding: 22px 20px; }
-  .agent b { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 6px; }
-  .agent b::before { content: ""; width: 7px; height: 7px; background: var(--red); }
-  .agent span { color: var(--muted); font-size: 13.5px; }
-
-  /* Swarm vs chat */
-  .vs { display: grid; grid-template-columns: .8fr 1fr 1.15fr; border: 1px solid var(--line); }
+  .vs { display: grid; grid-template-columns: .8fr 1fr 1.15fr; border: 1px solid var(--line); margin-top: 48px; }
   .vs > div { padding: 16px 20px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
   .vs > div:nth-child(-n+3) { border-top: 0; }
-  .vs > div:nth-child(3n) { background: var(--red-dim); color: var(--text); }
+  .vs > div:nth-child(3n) { background: var(--gold-dim); color: var(--text); }
   .vs b { color: var(--text); font-weight: 600; }
   .vs .vs-head { font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 18px; padding-bottom: 14px; }
-  .vs .vs-head.red { color: var(--red); }
+  .vs .vs-head.gold { color: var(--gold); }
   .vs .vs-row { color: var(--text); font-weight: 600; }
-  @media (max-width: 700px) {
-    .vs { grid-template-columns: 1fr 1fr; }
-    .vs .vs-head:first-child { display: none; }
-    .vs .vs-row { grid-column: 1 / -1; background: var(--panel); padding-bottom: 10px; }
-  }
 
-  /* Feature rows */
   .feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; }
   .feature + .feature { margin-top: 96px; }
   .feature.flip .copy { order: 2; }
@@ -100,51 +101,86 @@
   .feature li { padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
   .feature li b { color: var(--text); font-weight: 600; }
   .frame { border: 1px solid var(--line2); }
+  .kinds + .feature { margin-top: 80px; }
 
-  /* Plans */
+  .connect { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .connect li { display: grid; grid-template-columns: 34px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  .connect .n { margin: 3px 0 0; }
+  .connect b { display: block; color: var(--text); font-size: 16px; margin-bottom: 2px; }
+  .connect a { color: var(--gold); }
+  .note { margin-top: 24px; padding: 18px 22px; border: 1px solid var(--line); border-left: 2px solid var(--gold); color: var(--muted); font-size: 15px; max-width: 860px; }
+  .note b { color: var(--text); }
+  .costs { grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
+  .costs .cell { padding: 26px 24px; }
+  .costs .big { font-size: 38px; font-weight: 800; letter-spacing: -.04em; color: var(--gold); line-height: 1.1; }
+  .costs p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; }
+
   .plans { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
   .plan { padding: 30px 28px 32px; border-right: 1px solid var(--line); position: relative; }
   .plan:last-child { border-right: 0; }
-  .plan.hot { background: linear-gradient(180deg, var(--red-dim), transparent 60%); }
-  .plan.hot::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--red); }
+  .plan.hot { background: linear-gradient(180deg, var(--gold-dim), transparent 60%); }
+  .plan.hot::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--gold); }
   .plan h3 { margin: 0; font-size: 15px; font-family: var(--mono); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
-  .plan.hot h3 { color: var(--red); }
+  .plan.hot h3 { color: var(--gold); }
   .price { font-size: 44px; font-weight: 800; letter-spacing: -.04em; margin: 14px 0 2px; }
   .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
   .soon { display: inline-block; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line2); padding: 3px 8px; margin-bottom: 18px; }
   .plan ul { list-style: none; padding: 0; margin: 18px 0 0; }
   .plan li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
   .plan li b { color: var(--text); font-weight: 600; }
+  .license { grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
+  .license .cell { font-size: 14.5px; color: var(--muted); }
+  .license .cell b::before { display: none; }
 
-  /* Download block */
   .get { text-align: center; }
-  .get h2 { margin-bottom: 14px; }
   .get .intro { margin: 0 auto 34px; }
-  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 56px; text-align: left; }
-  .how div { background: var(--bg); padding: 24px; font-size: 14.5px; color: var(--muted); }
-  .how b { display: block; color: var(--text); margin-bottom: 6px; font-size: 15px; }
-  kbd { font: 12.5px var(--mono); border: 1px solid var(--line2); padding: 1px 6px; color: var(--text); }
+  .how { grid-template-columns: repeat(3, 1fr); margin-top: 56px; text-align: left; }
+  .how .cell { padding: 24px; font-size: 14.5px; color: var(--muted); }
+  .how .cell b::before { display: none; }
+  kbd { font: 12.5px var(--mono); border: 1px solid var(--line2); padding: 1px 6px; color: var(--text); white-space: nowrap; }
+
+  .faq { max-width: 820px; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 18px 0; font-weight: 600; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold); font: 500 20px var(--mono); line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 20px; color: var(--muted); font-size: 15px; max-width: 720px; }
+  details b { color: var(--text); }
+
+  .legal { font-size: 14.5px; color: var(--muted); max-width: 720px; }
+  .legal h3 { color: var(--text); font-size: 17px; margin: 28px 0 8px; }
+  .legal p { margin: 0 0 10px; }
+  .fill { color: var(--gold); }
 
   footer { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: 13.5px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
-  footer a { color: var(--muted); }
+  footer a { color: var(--muted); margin-left: 18px; }
 
-  @media (max-width: 900px) {
-    nav a:not(.btn) { display: none; }
+  @media (max-width: 1060px) { nav a:not(.btn) { display: none; } }
+  @media (max-width: 960px) {
     .steps { grid-template-columns: 1fr 1fr; }
     .step:nth-child(2) { border-right: 0; }
     .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    .team { grid-template-columns: 1fr 1fr; }
+    .kinds, .team { grid-template-columns: 1fr 1fr; }
     .feature, .feature.flip { grid-template-columns: 1fr; gap: 32px; }
     .feature.flip .copy { order: 0; }
-    .plans, .how { grid-template-columns: 1fr; }
+    .plans, .how, .costs, .license { grid-template-columns: 1fr; }
     .plan { border-right: 0; border-bottom: 1px solid var(--line); }
     .plan:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 700px) {
+    .vs { grid-template-columns: 1fr 1fr; }
+    .vs .vs-head:first-child { display: none; }
+    .vs .vs-row { grid-column: 1 / -1; background: var(--panel); padding-bottom: 10px; }
   }
   @media (max-width: 520px) {
     .steps { grid-template-columns: 1fr; }
     .step { border-right: 0 !important; border-bottom: 1px solid var(--line); }
     .step:last-child { border-bottom: 0; }
+    .brand span { display: none; }
+    nav .btn.small { padding: 8px 10px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -153,178 +189,325 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Swarm">
-      <svg viewBox="30 22 80 80" aria-hidden="true"><path d="M88 34H52a15 15 0 0 0 0 30H76a15 15 0 0 1 0 30H40" fill="none" stroke="#EDEDED" stroke-width="15"/><path d="M86 34H52a15 15 0 0 0 0 30H76a15 15 0 0 1 0 30H42" fill="none" stroke="#000" stroke-width="2.2"/><rect x="89" y="26.5" width="15" height="15" fill="#FF2D3F"/><rect x="33" y="86.5" width="6" height="15" fill="#FF2D3F"/></svg>
-      <span>warm</span>
+    <a class="brand" href="#" aria-label="Auriqo">
+      <svg viewBox="28 20 84 84" aria-hidden="true"><defs><linearGradient id="tbLT" gradientUnits="userSpaceOnUse" x1="96" y1="96" x2="44" y2="96"><stop offset="0" stop-color="#E9A65E" stop-opacity=".3"/><stop offset=".45" stop-color="#FFD9A8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="tbLR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9A65E"/></linearGradient></defs><path d="M44 96L70 38L96 96M56 76H84" stroke-linejoin="round" fill="none" stroke="url(#tbLT)" stroke-width="7.5" stroke-linecap="round"/><circle cx="44" cy="96" r="4.2" fill="#FFFFFF"/><circle cx="70" cy="34" r="7.4" fill="none" stroke="url(#tbLR)" stroke-width="2.4"/><circle cx="70" cy="34" r="6.2" fill="#000"/><ellipse cx="70" cy="35" rx="14" ry="1" fill="#FFD9A8"/></svg>
+      <span>Auriqo</span>
     </a>
     <nav>
-      <a href="#how">How it works</a>
-      <a href="#why">Why Swarm</a>
-      <a href="#studios">Studios</a>
-      <a href="#plans">Plans</a>
-      <a class="btn red small dl" href="https://github.com/SwarmSetup/Swarm/releases/latest/download/Swarm-Setup.exe">Download</a>
+      <a href="#what" data-i="nav.what">What is Auriqo</a>
+      <a href="#how" data-i="nav.how">How it works</a>
+      <a href="#why" data-i="nav.why">Why Auriqo</a>
+      <a href="#claude" data-i="nav.claude">Connect Claude</a>
+      <a href="#pricing" data-i="nav.pricing">Pricing</a>
+      <a href="#faq" data-i="nav.faq">FAQ</a>
+      <label class="lang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+        <select id="lang" aria-label="Language"></select>
+      </label>
+      <a class="btn gold small" href="https://github.com/SwarmSetup/Swarm/releases/latest" data-dl data-i="nav.download">Download</a>
     </nav>
   </div>
 </header>
 
 <main>
+  <!-- Hero -->
   <div class="hero">
     <canvas id="dust" aria-hidden="true"></canvas>
     <div class="wrap">
-      <p class="label">Five AI agents · one game</p>
-      <h1>Type a game.<br>Watch the <em>swarm</em> build&nbsp;it.</h1>
-      <p class="lead">A manager AI splits your idea between five agents. They build the map, sound, art, logic and menus at the same time, test it together and hand you a game you can play.</p>
+      <p class="label" data-i="hero.label">One AI team · your project</p>
+      <h1 data-i="hero.h1">Say what you want.<br>Your <em>AI team</em> builds it.</h1>
+      <p class="lead" data-i="hero.lead">Describe a game, a website or an app in your own words. A team of AI agents plans it, codes it and checks it while you watch. When it's done, you can try it right away.</p>
       <div class="cta">
-        <a class="btn red dl" href="https://github.com/SwarmSetup/Swarm/releases/latest/download/Swarm-Setup.exe">
+        <a class="btn gold" href="https://github.com/SwarmSetup/Swarm/releases/latest" data-dl>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-          Download for Windows
+          <span data-i="hero.cta">Download free for Windows</span>
         </a>
-        <a class="btn" href="#how">See how it works</a>
+        <a class="btn" href="#how" data-i="hero.cta2">See how it works</a>
       </div>
-      <p class="fine"><span id="ver">Free</span> · Windows 10 and 11 · updates itself</p>
-      <img class="shot" src="img/build.png" width="1424" height="861" alt="Swarm building a space shooter: a 3D cloud of points shows each agent's work branching out from the manager">
+      <p class="fine"><span id="vernum"></span><span data-i="hero.fine">Free · Windows 10 and 11 · updates itself</span></p>
+      <img class="shot" src="img/home.webp" width="1440" height="900" data-i-alt="alt.home" alt="The Auriqo start screen: a glowing gold core called Manager, surrounded by star clusters for each agent">
     </div>
   </div>
 
+  <!-- What is Auriqo -->
+  <section id="what">
+    <div class="wrap">
+      <p class="label" data-i="what.label">What is Auriqo</p>
+      <h2 data-i="what.h2">Your own little AI studio.</h2>
+      <p class="intro" data-i="what.intro">Auriqo is an app for Windows. It lets you make your own digital projects with artificial intelligence, without knowing how to code. You say what you want, and a team of AI agents builds it for you.</p>
+      <div class="grid kinds">
+        <div class="cell"><b data-i="k.2d">2D games</b><span data-i="k.2d.t">Platformers, shooters, mazes, arcade</span></div>
+        <div class="cell"><b data-i="k.3d">3D games</b><span data-i="k.3d.t">Real 3D worlds that run right inside Auriqo</span></div>
+        <div class="cell"><b>Roblox</b><span data-i="k.roblox.t">Scripts and game ideas for Roblox</span></div>
+        <div class="cell"><b>Minecraft</b><span data-i="k.mc.t">Content and add-ons for Minecraft</span></div>
+        <div class="cell"><b>Godot</b><span data-i="k.godot.t">Projects for the Godot game engine</span></div>
+        <div class="cell"><b data-i="k.web">Websites</b><span data-i="k.web.t">Finished pages to look at and share</span></div>
+        <div class="cell"><b data-i="k.app">Apps</b><span data-i="k.app.t">Small programs and tools</span></div>
+        <div class="cell"><b data-i="k.ext">Extensions</b><span data-i="k.ext.t">Add-ons for your browser</span></div>
+        <div class="cell"><b data-i="k.bot">Discord bots</b><span data-i="k.bot.t">Bots for your server</span></div>
+        <div class="cell"><b data-i="k.py">Python tools</b><span data-i="k.py.t">Handy little Python programs</span></div>
+      </div>
+      <div class="feature">
+        <div class="copy">
+          <p class="label" data-i="web.label">Not just games</p>
+          <h2 data-i="web.h2">A website in one sentence.</h2>
+          <p class="muted" data-i="web.p">"Make a website for my bakery" is enough. The team writes the pages, the text, the design and the menu, and you can click through it straight away.</p>
+          <ul>
+            <li data-i="web.li1"><b>Preview it</b> inside Auriqo before you share it</li>
+            <li data-i="web.li2"><b>Download</b> it as one file you can put online for free</li>
+            <li data-i="web.li3"><b>"Make it warmer"</b>: ask for changes in plain words</li>
+          </ul>
+        </div>
+        <img class="frame" src="img/website.webp" width="1440" height="900" loading="lazy" data-i-alt="alt.web" alt="A bakery website made by Auriqo, shown in the preview window">
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
   <section id="how">
     <div class="wrap">
-      <p class="label">How it works</p>
-      <h2>One idea in. One game out.</h2>
-      <p class="intro">You write one sentence. Swarm runs a small game studio for you, and you watch every step of it happen as a living 3D tree.</p>
+      <p class="label" data-i="how.label">How it works</p>
+      <h2 data-i="how.h2">One idea in. A finished project out.</h2>
+      <p class="intro" data-i="how.intro">You write one sentence, like "Make me a 3D racing game in a neon city." Your AI team does the rest, and you watch every step live as a growing 3D map of stars.</p>
       <div class="steps">
-        <div class="step"><span class="n">01</span><h3>You ask</h3><p>"Make me a ninja platformer." That's the whole job description.</p></div>
-        <div class="step"><span class="n">02</span><h3>The manager plans</h3><p>It writes a rulebook for the game and gives each agent its part.</p></div>
-        <div class="step"><span class="n">03</span><h3>The team builds</h3><p>Five agents work at the same time, each on its own piece.</p></div>
-        <div class="step"><span class="n">04</span><h3>Assembly tests</h3><p>The parts are joined and tested, and the manager polishes the result.</p></div>
+        <div class="step"><span class="n">01</span><h3 data-i="s1.h">You describe it</h3><p data-i="s1.p">In your own words. You don't need to know anything else.</p></div>
+        <div class="step"><span class="n">02</span><h3 data-i="s2.h">The manager plans</h3><p data-i="s2.p">It writes a blueprint and gives every agent its own job.</p></div>
+        <div class="step"><span class="n">03</span><h3 data-i="s3.h">The team builds</h3><p data-i="s3.p">Several agents code at the same time, each on its own part.</p></div>
+        <div class="step"><span class="n">04</span><h3 data-i="s4.h">Checked and done</h3><p data-i="s4.p">Checkers look for mistakes, everything is put together, and you press Play.</p></div>
       </div>
-      <div class="team">
-        <div class="agent"><b>Map</b><span>Levels, walls and where everything starts</span></div>
-        <div class="agent"><b>Sound</b><span>Effects and music, made from code</span></div>
-        <div class="agent"><b>Art</b><span>Pixel art for the player, enemies and items</span></div>
-        <div class="agent"><b>Logic</b><span>Movement, enemies, scoring and rules</span></div>
-        <div class="agent"><b>Menus</b><span>Start screen, game over and the score</span></div>
+      <div class="grid team">
+        <div class="cell"><b data-i="t.mgr">Manager</b><span data-i="t.mgr.t">Plans the project, shares out the work and answers your messages</span></div>
+        <div class="cell"><b data-i="t.bld">Builders</b><span data-i="t.bld.t">Code the separate parts, all at the same time</span></div>
+        <div class="cell"><b data-i="t.chk">Checkers</b><span data-i="t.chk.t">Double-check the code and catch mistakes</span></div>
+        <div class="cell"><b data-i="t.asm">Assembly</b><span data-i="t.asm.t">Puts it all together, tests it and fixes what's broken</span></div>
       </div>
+      <img class="frame wide-shot" src="img/build.webp" width="1440" height="900" loading="lazy" data-i-alt="alt.build" alt="Auriqo building a racing game: lines of light run from the manager to the Art, Map, Sound, Logic and Menus agents">
+      <p class="caption" data-i="how.caption">Live: the team building "a 3D racing game in a neon city"</p>
     </div>
   </section>
 
+  <!-- Why Auriqo -->
   <section id="why">
     <div class="wrap">
-      <p class="label">Why Swarm</p>
-      <h2>Why not just ask Claude?</h2>
-      <p class="intro">You can ask Claude in a chat to write a game. Swarm uses the same Claude models, and runs them like a studio instead of a conversation.</p>
+      <p class="label" data-i="why.label">Why Auriqo</p>
+      <h2 data-i="why.h2">Why not just use Claude?</h2>
+      <div class="prose">
+        <p data-i="why.p1">Claude is a powerful AI model, but in a chat you mostly get text and code. You have to copy it, save it, put it together and get it running yourself. <b>Auriqo does exactly that work for you.</b></p>
+        <p data-i="why.p2">Instead of one AI, Auriqo puts a <b>whole team of AI agents</b> on your project. One plans, several code at the same time, and others check the code for mistakes. That's how you get bigger, cleaner projects than from a single chat.</p>
+        <p data-i="why.p3">You <b>watch the team work live</b>. You can <b>try your finished game, website or app in Auriqo right away</b>: no coding, no moving files around, nothing to set up. Don't like something? Just say so, and the team changes it.</p>
+        <p data-i="why.p4">All your projects stay saved in your <b>library</b>. You can open them again any time to improve them or download them.</p>
+      </div>
+      <p class="big-quote" data-i="why.quote">Claude is the engine. <em>Auriqo is the whole car.</em></p>
       <div class="vs">
-        <div class="vs-head"></div><div class="vs-head">Chatting with Claude</div><div class="vs-head red">Swarm</div>
-        <div class="vs-row">Who does the work</div><div>One reply writes the whole game at once</div><div><b>Five agents and a manager</b>, each focused on one part, working at the same time</div>
-        <div class="vs-row">Testing</div><div>You copy the code, run it and report what broke</div><div><b>Assembly tests it</b> and sends broken parts back to be fixed</div>
-        <div class="vs-row">Playing it</div><div>Save the code to a file and open it yourself</div><div><b>Click Play.</b> Or download one file that runs anywhere</div>
-        <div class="vs-row">Changing one thing</div><div>Ask again, and the whole game may be rewritten</div><div><b>Open that part's studio</b>, test the change, undo anytime</div>
-        <div class="vs-row">Seeing progress</div><div>Wait for a wall of text</div><div><b>Watch the tree grow</b> as every agent finishes a step</div>
-        <div class="vs-row">Cost</div><div>Pay for a subscription or by the word, with no cap per game</div><div><b>Hard limits</b>: a game can't go over $2, a day over $5</div>
+        <div class="vs-head"></div><div class="vs-head" data-i="vs.chat">Chatting with Claude</div><div class="vs-head gold">Auriqo</div>
+        <div class="vs-row" data-i="vs.r1">Who does the work</div><div data-i="vs.r1a">One reply writes everything at once</div><div data-i="vs.r1b"><b>A team and a manager</b>, each focused on one part, all at the same time</div>
+        <div class="vs-row" data-i="vs.r2">Finding mistakes</div><div data-i="vs.r2a">You copy the code, run it and report what broke</div><div data-i="vs.r2b"><b>Checkers and Assembly test it</b> and send broken parts back to be fixed</div>
+        <div class="vs-row" data-i="vs.r3">Trying it</div><div data-i="vs.r3a">Save the code to a file and open it yourself</div><div data-i="vs.r3b"><b>Click Play.</b> Or download one file that runs anywhere</div>
+        <div class="vs-row" data-i="vs.r4">Changing one thing</div><div data-i="vs.r4a">Ask again, and the whole thing may be rewritten</div><div data-i="vs.r4b"><b>Open that part's studio</b>, test the change, undo any time</div>
+        <div class="vs-row" data-i="vs.r5">Seeing progress</div><div data-i="vs.r5a">Wait for a wall of text</div><div data-i="vs.r5b"><b>Watch the map grow</b>, step by step</div>
+        <div class="vs-row" data-i="vs.r6">Cost</div><div data-i="vs.r6a">No limit per project</div><div data-i="vs.r6b"><b>Hard limits:</b> at most $2 per project and $5 per day</div>
       </div>
     </div>
   </section>
 
-  <section id="studios">
+  <!-- Features -->
+  <section id="features">
     <div class="wrap">
       <div class="feature">
         <div class="copy">
-          <p class="label">Watch it grow</p>
-          <h2>See who did what.</h2>
-          <p class="muted">Every agent is a cluster of dust in a 3D tree. As they work it branches out, step by step, so you can see exactly where your game came from.</p>
+          <p class="label" data-i="f1.label">Watch it grow</p>
+          <h2 data-i="f1.h2">See who did what.</h2>
+          <p class="muted" data-i="f1.p">Every agent is a cluster of stars around the manager. As the team works, the map grows step by step, so you can see exactly where your project came from.</p>
           <ul>
-            <li><b>Eight shapes:</b> tree, ring, sphere, helix, galaxy and more</li>
-            <li><b>Live counts</b> of the words each agent wrote</li>
-            <li><b>Click a cluster</b> and it turns into that agent's studio</li>
+            <li data-i="f1.li1"><b>Different shapes:</b> tree, ring, sphere, helix, galaxy and more</li>
+            <li data-i="f1.li2"><b>Live counters</b> for each agent's work</li>
+            <li data-i="f1.li3"><b>Click a cluster</b> to open that agent's studio</li>
           </ul>
         </div>
-        <img class="frame" src="img/done.png" width="1424" height="861" alt="A finished ninja platformer shown as a galaxy of agent clusters" loading="lazy">
+        <img class="frame" src="img/tree.webp" width="1440" height="900" loading="lazy" data-i-alt="alt.tree" alt="A finished game shown as a map of star clusters, one for each agent">
       </div>
       <div class="feature flip">
         <div class="copy">
-          <p class="label">Studios</p>
-          <h2>Change any part.</h2>
-          <p class="muted">Every part has its own studio. Look at the art, the map or the sounds, read the code, and ask that agent for a change in plain words.</p>
+          <p class="label" data-i="f2.label">Studios</p>
+          <h2 data-i="f2.h2">Change any part.</h2>
+          <p class="muted" data-i="f2.p">Every part has its own studio. Look at the art, the map or the sounds, read the code, and ask that agent for a change in plain words.</p>
           <ul>
-            <li><b>"Make the player a cat"</b> and the Art agent redraws it</li>
-            <li><b>Test before you apply</b>, and undo anything</li>
-            <li><b>Download</b> your game as one file that runs anywhere</li>
+            <li data-i="f2.li1"><b>"Make the player a cat"</b> and the Art agent redraws it</li>
+            <li data-i="f2.li2"><b>Test before you apply</b>, and undo anything</li>
+            <li data-i="f2.li3"><b>Map, Sound, Art, Logic and Menus</b> each have a studio</li>
           </ul>
         </div>
-        <img class="frame" src="img/studio.png" width="1424" height="861" alt="The Art studio showing six pixel-art models for a space shooter" loading="lazy">
+        <img class="frame" src="img/studio.webp" width="1440" height="900" loading="lazy" data-i-alt="alt.studio" alt="The Art studio showing the pixel-art player, enemy and items of a game">
+      </div>
+      <div class="feature">
+        <div class="copy">
+          <p class="label" data-i="f3.label">Play</p>
+          <h2 data-i="f3.h2">Play it right away.</h2>
+          <p class="muted" data-i="f3.p">When the team is done, press Play and your game opens in Auriqo. Every game runs in a locked sandbox, so it can't touch your files.</p>
+          <ul>
+            <li data-i="f3.li1"><b>"Make the enemies slower"</b>: change it while you play</li>
+            <li data-i="f3.li2"><b>Download</b> it as one file that runs anywhere</li>
+            <li data-i="f3.li3"><b>Share it</b> with your friends</li>
+          </ul>
+        </div>
+        <img class="frame" src="img/game.webp" width="1440" height="900" loading="lazy" data-i-alt="alt.game" alt="A pixel-art game made by Auriqo, playing inside the app">
       </div>
     </div>
   </section>
 
-  <section id="plans">
+  <!-- Connect Claude -->
+  <section id="claude">
     <div class="wrap">
-      <p class="label">Plans</p>
-      <h2>Start free.</h2>
-      <p class="intro">Swarm is free to download. Pro and Ultra are coming soon, and you can try them in practice mode today.</p>
+      <div class="feature">
+        <div class="copy">
+          <p class="label" data-i="c.label">Connect Claude</p>
+          <h2 data-i="c.h2">How Claude gets into Auriqo.</h2>
+          <p class="muted" data-i="c.intro">Auriqo is powered by Claude, the AI from Anthropic. To build real projects, you connect your own Claude account once. It only takes a few minutes.</p>
+          <ol class="connect">
+            <li><span class="n">01</span><div data-i="c.s1"><b>Make an account</b>Open the <a href="https://platform.claude.com" target="_blank" rel="noopener">Claude Console</a> and sign in, or make a free account.</div></li>
+            <li><span class="n">02</span><div data-i="c.s2"><b>Add credits</b>Under <i>Billing</i>. $5 is enough to start, that's about five games.</div></li>
+            <li><span class="n">03</span><div data-i="c.s3"><b>Create a key</b>Under <i>API keys</i>, create a new key and copy it. It starts with <kbd>sk-ant-</kbd>.</div></li>
+            <li><span class="n">04</span><div data-i="c.s4"><b>Paste it into Auriqo</b>Click <kbd>connect Claude</kbd> at the top, paste your key and press <kbd>Connect</kbd>. Done!</div></li>
+          </ol>
+        </div>
+        <img class="frame" src="img/connect.webp" width="1440" height="900" loading="lazy" data-i-alt="alt.connect" alt="The Connect Claude window in Auriqo with four steps and a box to paste the key">
+      </div>
+      <p class="note" data-i="c.note"><b>Important:</b> this is not the same as a Claude.ai subscription. A Claude Pro or Max plan won't work here. Never share your key or post it anywhere: anyone who has it can spend your credits.</p>
+      <div class="grid costs">
+        <div class="cell"><div class="big" data-i="c.k1">about $1</div><p data-i="c.k1t">is what a game usually costs. You pay Anthropic directly, only for what you use.</p></div>
+        <div class="cell"><div class="big" data-i="c.k2">max $2</div><p data-i="c.k2t">per project. Auriqo stops before a single project costs more.</p></div>
+        <div class="cell"><div class="big" data-i="c.k3">max $5</div><p data-i="c.k3t">per day. So there are no nasty surprises on your bill.</p></div>
+      </div>
+      <p class="note" data-i="c.practice">No key yet? Try Auriqo for free in <b>practice mode</b>. You see the whole team at work, and at the end you get a sample game.</p>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="wrap">
+      <p class="label" data-i="p.label">Pricing</p>
+      <h2 data-i="p.h2">Start free.</h2>
+      <p class="intro" data-i="p.intro">With your own Claude key you can build unlimited projects on every plan. Pro and Ultra give you extra features and a bigger team.</p>
       <div class="plans">
         <div class="plan">
           <h3>Free</h3>
           <div class="price">$0</div>
-          <span class="soon">Available now</span>
+          <span class="soon" data-i="p.now">Available now</span>
           <ul>
-            <li><b>3 games</b> a month</li>
-            <li>Short waiting line before each job</li>
-            <li>Opus 5.5, Sonnet 5.5 and Haiku 5.5</li>
+            <li data-i="p.f1"><b>Unlimited</b> projects</li>
+            <li data-i="p.f2">An AI team of <b>5 agents</b></li>
+            <li data-i="p.f3">2 projects at the same time</li>
+            <li data-i="p.f4">Play and download</li>
           </ul>
         </div>
         <div class="plan hot">
           <h3>Pro</h3>
-          <div class="price">$5<small> / month</small></div>
-          <span class="soon">Coming soon</span>
+          <div class="price">$5<small data-i="p.month"> / month</small></div>
+          <span class="soon" data-i="p.soon">Coming soon</span>
           <ul>
-            <li><b>25 games</b> a month, no waiting</li>
-            <li>3 games building at once</li>
-            <li>Remixes and a saved library</li>
+            <li data-i="p.p1">Everything in Free</li>
+            <li data-i="p.p2">A team of <b>7 agents</b>, 2 of them checkers</li>
+            <li data-i="p.p3"><b>Library:</b> your projects stay saved</li>
+            <li data-i="p.p4"><b>Remixes:</b> rework finished projects</li>
+            <li data-i="p.p5">3 projects at the same time</li>
           </ul>
         </div>
         <div class="plan">
           <h3>Ultra</h3>
-          <div class="price">$15<small> / month</small></div>
-          <span class="soon">Coming soon</span>
+          <div class="price">$15<small data-i="p.month2"> / month</small></div>
+          <span class="soon" data-i="p.soon2">Coming soon</span>
           <ul>
-            <li><b>100 games</b> a month, no waiting</li>
-            <li>5 games building at once</li>
-            <li>Fable 5.2, Extreme and Max effort</li>
+            <li data-i="p.u1">Everything in Pro</li>
+            <li data-i="p.u2">A team of <b>10 agents</b>, 5 of them checkers</li>
+            <li data-i="p.u3"><b>Fable 5.2</b>, the most capable Claude model</li>
+            <li data-i="p.u4">5 projects at the same time</li>
           </ul>
         </div>
+      </div>
+      <div class="grid license">
+        <div class="cell" data-i="p.l1"><b>1. Buy</b>Click "Get Pro" or "Get Ultra" in Auriqo and pay online.</div>
+        <div class="cell" data-i="p.l2"><b>2. Get your key</b>A license key arrives by email.</div>
+        <div class="cell" data-i="p.l3"><b>3. Unlock</b>Paste the key into Auriqo and click "Activate". Cancel any time.</div>
       </div>
     </div>
   </section>
 
+  <!-- Download -->
   <section id="download" class="get">
     <div class="wrap">
-      <p class="label">Download</p>
-      <h2>Get Swarm.</h2>
-      <p class="intro">Install it once. After that, Swarm checks for a new version every time you open it and updates itself.</p>
-      <a class="btn red dl" href="https://github.com/SwarmSetup/Swarm/releases/latest/download/Swarm-Setup.exe">
+      <p class="label" data-i="d.label">Download</p>
+      <h2 data-i="d.h2">Get Auriqo.</h2>
+      <p class="intro" data-i="d.intro">Install it once and you're done. After that, Auriqo checks for a new version every time it starts and updates itself.</p>
+      <a class="btn gold" href="https://github.com/SwarmSetup/Swarm/releases/latest" data-dl>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-        Download Swarm-Setup.exe
+        <span data-i="d.btn">Download for Windows</span>
       </a>
-      <div class="how">
-        <div><b>1. Open the file</b>If Windows shows a blue box, click <kbd>More info</kbd> then <kbd>Run anyway</kbd>. Swarm is new, so Windows doesn't know it yet.</div>
-        <div><b>2. Click Yes</b>Windows asks if Swarm can make changes. It installs for everyone on the PC.</div>
-        <div><b>3. Connect Claude</b>Swarm's agents run on Claude. Add your own API key, or skip it and try practice mode first.</div>
+      <div class="grid how">
+        <div class="cell" data-i="d.s1"><b>1. Open the file</b>If Windows shows a blue box, click <kbd>More info</kbd> and then <kbd>Run anyway</kbd>. Auriqo is new, so Windows doesn't know it yet.</div>
+        <div class="cell" data-i="d.s2"><b>2. Click Yes</b>Windows asks if Auriqo can make changes. Then it installs.</div>
+        <div class="cell" data-i="d.s3"><b>3. Connect Claude</b>Paste your own Claude key, or try practice mode first.</div>
       </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <p class="label" data-i="q.label">FAQ</p>
+      <h2 data-i="q.h2">Questions</h2>
+      <div class="faq">
+        <details><summary data-i="q1">Do I need to know how to code?</summary><p data-i="a1">No. Just describe what you want in normal words. The AI team writes the code.</p></details>
+        <details><summary data-i="q2">What does Auriqo cost?</summary><p data-i="a2">Auriqo itself is free. You pay Anthropic directly for the AI, usually about $1 per game. If you want more features, you can get <b>Pro</b> ($5 a month) or <b>Ultra</b> ($15 a month).</p></details>
+        <details><summary data-i="q3">Does my Claude.ai subscription (Pro or Max) work?</summary><p data-i="a3">No. Auriqo needs an <b>API key</b> from the Claude Console. That's a separate account where you only pay for what you actually use.</p></details>
+        <details><summary data-i="q4">Can it get expensive?</summary><p data-i="a4">No. Auriqo stops a project before it costs more than <b>$2</b>, and never spends more than <b>$5</b> in a day. On top of that, you can only spend the credits you added yourself.</p></details>
+        <details><summary data-i="q5">Windows says "Windows protected your PC". Is it safe?</summary><p data-i="a5">Auriqo is new and isn't signed with an expensive certificate yet, so Windows doesn't recognize it. Click <b>More info</b>, then <b>Run anyway</b>. Only download Auriqo from this page.</p></details>
+        <details><summary data-i="q6">Can the games harm my PC?</summary><p data-i="a6">No. Every game runs in a locked area (a sandbox) inside Auriqo. Code written by the AI can't reach the app, your files or your accounts.</p></details>
+        <details><summary data-i="q7">What is practice mode?</summary><p data-i="a7">A free mode that needs no Claude key. You see the whole team at work and get a sample game at the end. It's a way to get to know Auriqo.</p></details>
+        <details><summary data-i="q8">How does the license key work?</summary><p data-i="a8">After you buy Pro or Ultra, you get a license key by email. Paste it into Auriqo and the features unlock. If you cancel, Auriqo goes back to Free on its own. Your projects stay on your PC.</p></details>
+        <details><summary data-i="q9">Is there a Mac version?</summary><p data-i="a9">Not yet. Windows comes first.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal notice -->
+  <section id="imprint">
+    <div class="wrap legal">
+      <p class="label" data-i="l.label">Legal</p>
+      <h2 data-i="l.h2">Legal notice (Impressum)</h2>
+      <h3 data-i="l.info">Information according to § 5 DDG</h3>
+      <p data-i="l.addr"><span class="fill">[Full name]</span><br><span class="fill">[Street and number]</span><br><span class="fill">[Postcode and city]</span><br>Germany</p>
+      <h3 data-i="l.contact">Contact</h3>
+      <p data-i="l.email">Email: <span class="fill">[Email address]</span></p>
+      <h3 data-i="l.resp">Responsible for the content</h3>
+      <p data-i="l.resp.t"><span class="fill">[Full name, address as above]</span></p>
+      <h3 data-i="l.sales">Sales</h3>
+      <p data-i="l.sales.t">The Pro and Ultra subscriptions are sold through an outside payment provider. It is the official seller to customers and handles payment, invoices and sales tax.</p>
+      <h3 data-i="l.note">Note</h3>
+      <p data-i="l.note.t">Auriqo is an independent product and is not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Swarm · made with five agents and one manager</span>
-    <span><a href="https://github.com/SwarmSetup/Swarm/releases">All versions</a></span>
+    <span data-i="foot">Auriqo · a team of AI agents for your ideas</span>
+    <span><a href="#imprint" data-i="foot.imprint">Legal notice</a><a href="https://github.com/SwarmSetup/Swarm/releases" data-i="foot.versions">All versions</a></span>
   </div>
 </footer>
 
+<script src="i18n.js"></script>
 <script>
-  // Show the newest version number next to the download button.
+  // Show the newest version number, and link the download buttons to its installer.
   fetch("https://api.github.com/repos/SwarmSetup/Swarm/releases/latest")
     .then((r) => (r.ok ? r.json() : null))
-    .then((r) => { if (r && r.tag_name) document.getElementById("ver").textContent = "Version " + r.tag_name.replace(/^v/, "") + " · Free"; })
+    .then((r) => {
+      if (!r || !r.tag_name) return;
+      window.swarmVersion = r.tag_name.replace(/^v/, "");
+      window.showVersion?.();
+      // The download buttons get the installer file itself.
+      const exe = (r.assets || []).find((a) => /-Setup\.exe$/i.test(a.name));
+      if (exe) document.querySelectorAll("[data-dl]").forEach((a) => (a.href = exe.browser_download_url));
+    })
     .catch(() => {});
 
   // Drifting dust behind the title, like the clusters in the app.
@@ -340,7 +523,7 @@
       dots = Array.from({ length: Math.round(w * h / 2600) }, () => ({
         x: Math.random() * w, y: Math.random() * h,
         vx: (Math.random() - .5) * .18, vy: -Math.random() * .22 - .03,
-        s: Math.random() < .06 ? 2 : 1, red: Math.random() < .05, a: Math.random() * .5 + .15,
+        s: Math.random() < .06 ? 2 : 1, gold: Math.random() < .05, a: Math.random() * .5 + .15,
       }));
     };
     const draw = () => {
@@ -349,7 +532,7 @@
         if (!still) { d.x += d.vx; d.y += d.vy; if (d.y < -4) { d.y = h + 4; d.x = Math.random() * w; } if (d.x < -4) d.x = w + 4; if (d.x > w + 4) d.x = -4; }
         const fade = Math.min(1, d.y / (h * .35)) * Math.min(1, (h - d.y) / (h * .2) + .2);
         ctx.globalAlpha = d.a * Math.max(0, fade);
-        ctx.fillStyle = d.red ? "#FF2D3F" : "#EDEDED";
+        ctx.fillStyle = d.gold ? "#E9A65E" : "#EDEDED";
         ctx.fillRect(d.x, d.y, d.s, d.s);
       }
       if (!still) requestAnimationFrame(draw);
