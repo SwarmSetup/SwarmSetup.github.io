@@ -7,7 +7,7 @@
 <meta name="description" data-i-content="meta.desc" content="Describe what you want in your own words. A team of AI agents plans, codes and checks it, and you get a finished project. For Windows.">
 <meta property="og:title" content="Auriqo: an AI team that builds your games, websites and apps">
 <meta property="og:description" content="Describe your idea. A team of AI agents builds it while you watch.">
-<meta property="og:image" content="https://swarmsetup.github.io/img/home.webp">
+<meta property="og:image" content="https://auriqoapp.github.io/img/home.webp">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/logo-32.png">
 <style>
@@ -204,7 +204,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
         <select id="lang" aria-label="Language"></select>
       </label>
-      <a class="btn gold small" href="https://github.com/SwarmSetup/Swarm/releases/latest" data-dl data-i="nav.download">Download</a>
+      <a class="btn gold small" href="https://github.com/auriqoapp/Swarm/releases/latest" data-dl data-i="nav.download">Download</a>
     </nav>
   </div>
 </header>
@@ -218,7 +218,7 @@
       <h1 data-i="hero.h1">Say what you want.<br>Your <em>AI team</em> builds it.</h1>
       <p class="lead" data-i="hero.lead">Describe a game, a website or an app in your own words. A team of AI agents plans it, codes it and checks it while you watch. When it's done, you can try it right away.</p>
       <div class="cta">
-        <a class="btn gold" href="https://github.com/SwarmSetup/Swarm/releases/latest" data-dl>
+        <a class="btn gold" href="https://github.com/auriqoapp/Swarm/releases/latest" data-dl>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
           <span data-i="hero.cta">Download free for Windows</span>
         </a>
@@ -438,7 +438,7 @@
       <p class="label" data-i="d.label">Download</p>
       <h2 data-i="d.h2">Get Auriqo.</h2>
       <p class="intro" data-i="d.intro">Install it once and you're done. After that, Auriqo checks for a new version every time it starts and updates itself.</p>
-      <a class="btn gold" href="https://github.com/SwarmSetup/Swarm/releases/latest" data-dl>
+      <a class="btn gold" href="https://github.com/auriqoapp/Swarm/releases/latest" data-dl>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
         <span data-i="d.btn">Download for Windows</span>
       </a>
@@ -491,14 +491,14 @@
 <footer>
   <div class="wrap">
     <span data-i="foot">Auriqo · a team of AI agents for your ideas</span>
-    <span><a href="#imprint" data-i="foot.imprint">Legal notice</a><a href="https://github.com/SwarmSetup/Swarm/releases" data-i="foot.versions">All versions</a></span>
+    <span><a href="#imprint" data-i="foot.imprint">Legal notice</a><a href="https://github.com/auriqoapp/Swarm/releases" data-i="foot.versions">All versions</a></span>
   </div>
 </footer>
 
 <script src="i18n.js"></script>
 <script>
   // Show the newest version number, and link the download buttons to its installer.
-  fetch("https://api.github.com/repos/SwarmSetup/Swarm/releases/latest")
+  fetch("https://api.github.com/repos/auriqoapp/Swarm/releases/latest")
     .then((r) => (r.ok ? r.json() : null))
     .then((r) => {
       if (!r || !r.tag_name) return;
