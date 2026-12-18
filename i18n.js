@@ -118,7 +118,7 @@
       "l.resp": `Verantwortlich für den Inhalt`, "l.resp.t": `<span class="fill">[Vor- und Nachname, Anschrift wie oben]</span>`,
       "l.sales": `Verkauf`, "l.sales.t": `Die Abonnements Pro und Ultra werden über einen externen Zahlungsanbieter verkauft. Er ist gegenüber den Kunden der offizielle Verkäufer und übernimmt Zahlung, Rechnung und Umsatzsteuer.`,
       "l.note": `Hinweis`, "l.note.t": `Auriqo ist ein unabhängiges Produkt und nicht mit Anthropic verbunden. Claude ist eine Marke von Anthropic.`,
-      "foot": `Auriqo · ein Team aus KI-Agenten für deine Ideen`, "foot.imprint": `Impressum`, "foot.versions": `Alle Versionen`,
+      "foot": `Auriqo · ein Team aus KI-Agenten für deine Ideen`, "foot.imprint": `Impressum`, "foot.privacy": `Datenschutz`, "foot.versions": `Alle Versionen`,
       "version": `Version`,
     },
 
@@ -235,7 +235,7 @@
       "l.resp": `Responsable del contenido`, "l.resp.t": `<span class="fill">[Nombre completo, dirección como arriba]</span>`,
       "l.sales": `Ventas`, "l.sales.t": `Las suscripciones Pro y Ultra se venden a través de un proveedor de pagos externo. Es el vendedor oficial ante los clientes y se encarga del pago, las facturas y los impuestos.`,
       "l.note": `Nota`, "l.note.t": `Auriqo es un producto independiente y no está afiliado a Anthropic. Claude es una marca de Anthropic.`,
-      "foot": `Auriqo · un equipo de agentes de IA para tus ideas`, "foot.imprint": `Aviso legal`, "foot.versions": `Todas las versiones`,
+      "foot": `Auriqo · un equipo de agentes de IA para tus ideas`, "foot.imprint": `Aviso legal`, "foot.versions": `Todas las versiones`, "foot.privacy": `Privacidad`,
       "version": `Versión`,
     },
 
@@ -352,7 +352,7 @@
       "l.resp": `Responsable du contenu`, "l.resp.t": `<span class="fill">[Prénom et nom, adresse ci-dessus]</span>`,
       "l.sales": `Ventes`, "l.sales.t": `Les abonnements Pro et Ultra sont vendus par un prestataire de paiement externe. Il est le vendeur officiel auprès des clients et gère le paiement, les factures et la TVA.`,
       "l.note": `Remarque`, "l.note.t": `Auriqo est un produit indépendant, sans lien avec Anthropic. Claude est une marque d'Anthropic.`,
-      "foot": `Auriqo · une équipe d'agents IA pour vos idées`, "foot.imprint": `Mentions légales`, "foot.versions": `Toutes les versions`,
+      "foot": `Auriqo · une équipe d'agents IA pour vos idées`, "foot.imprint": `Mentions légales`, "foot.privacy": `Confidentialité`, "foot.versions": `Toutes les versions`,
       "version": `Version`,
     },
 
@@ -469,7 +469,7 @@
       "l.resp": `İçerikten sorumlu`, "l.resp.t": `<span class="fill">[Ad ve soyad, adres yukarıdaki gibi]</span>`,
       "l.sales": `Satış`, "l.sales.t": `Pro ve Ultra abonelikleri harici bir ödeme sağlayıcısı üzerinden satılır. Müşterilere karşı resmî satıcı odur; ödemeyi, faturaları ve vergileri o üstlenir.`,
       "l.note": `Not`, "l.note.t": `Auriqo bağımsız bir üründür ve Anthropic ile bağlantılı değildir. Claude, Anthropic'in ticari markasıdır.`,
-      "foot": `Auriqo · fikirlerin için bir yapay zekâ ajanı ekibi`, "foot.imprint": `Künye`, "foot.versions": `Tüm sürümler`,
+      "foot": `Auriqo · fikirlerin için bir yapay zekâ ajanı ekibi`, "foot.imprint": `Künye`, "foot.privacy": `Gizlilik`, "foot.versions": `Tüm sürümler`,
       "version": `Sürüm`,
     },
 
@@ -586,7 +586,7 @@
       "l.resp": `Responsável pelo conteúdo`, "l.resp.t": `<span class="fill">[Nome completo, endereço como acima]</span>`,
       "l.sales": `Vendas`, "l.sales.t": `As assinaturas Pro e Ultra são vendidas por um provedor de pagamento externo. Ele é o vendedor oficial para os clientes e cuida do pagamento, das notas e dos impostos.`,
       "l.note": `Observação`, "l.note.t": `O Auriqo é um produto independente e não tem vínculo com a Anthropic. Claude é uma marca da Anthropic.`,
-      "foot": `Auriqo · uma equipe de agentes de IA para suas ideias`, "foot.imprint": `Aviso legal`, "foot.versions": `Todas as versões`,
+      "foot": `Auriqo · uma equipe de agentes de IA para suas ideias`, "foot.imprint": `Aviso legal`, "foot.versions": `Todas as versões`, "foot.privacy": `Privacidade`,
       "version": `Versão`,
     },
   };
